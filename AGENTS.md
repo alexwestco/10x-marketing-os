@@ -4,7 +4,7 @@ Open-source marketing OS for agencies and SaaS. It runs as agent skills in Claud
 
 - **Outbound:** people asking for what the user sells, ICP matches reacting to competitor posts, companies hiring for roles the offer replaces. Each lead is enriched and gets one draft for the best channel.
 - **Inbound:** one blog post, one listicle to get featured in, one directory, one Reddit thread and one free tool idea.
-- **Social:** three ideas from viral posts in the niche, each with a LinkedIn and an X version.
+- **Social:** up to five ideas from posts in the niche from the last 24 hours with over 50 likes, each with a LinkedIn and an X version.
 
 ## Layout
 

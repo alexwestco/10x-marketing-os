@@ -127,4 +127,4 @@ Show:
 
 - A five-line summary of the profile
 - What setup cost in Treg calls
-- Next steps: run `/social` in Claude Code or `$social` in Codex for today's social ideas. Outbound and inbound reports are coming soon. They can rerun setup any time to change these details.
+- Next steps: run `/social` for today's post ideas and `/inbound` for today's blog post, listicle, directory, Reddit thread and free tool idea (`$social` and `$inbound` in Codex). The outbound report is coming soon. They can rerun setup any time to change these details.

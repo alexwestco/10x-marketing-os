@@ -46,7 +46,7 @@ Keep posts from the last 24 hours where the author is clearly asking for help, a
 - LinkedIn person: `treg.linkedin.user.posts` with `{"linkedin_handle": "<handle>"}` (about $0.001).
 - X account: `treg.x.user.posts` with `{"username": "<handle>"}` (about $0.0003).
 
-Keep posts published since the last run and not already in `data/outbound-seen.json` under `posts`. On the first run, use the last 24 hours. Skip reposts: some providers mark them with `kind: "repost"` and put the original author in `author`, and their reactions belong to the original post, not the competitor. Company pages and posts that come back empty are normal: skip them.
+Keep posts published since the last run and not already in `data/outbound-seen.json` under `posts`. On the first run, use the last 24 hours. Set reposts aside for now: some providers mark them with `kind: "repost"` and put the original author in `author`, and their reactions belong to the original post, not the competitor. They're only used as a fallback (see below). Company pages and posts that come back empty are normal: skip them.
 
 **Get the people.**
 
@@ -58,6 +58,8 @@ Keep posts published since the last run and not already in `data/outbound-seen.j
 **Filter by headline before enriching.** Keep people whose headline or bio fits the ideal customer. A comment is a stronger signal than a like: note which it was and what they said. No cap.
 
 Most people who react to a company's own posts work there. Drop anyone whose headline names the competitor, and after enriching drop anyone whose current company is the competitor or who is its partner or reseller.
+
+**Fallback: reposts.** After all three signals, if the day has fewer than 20 leads in total, go back to the reposts you set aside and get their likes and comments the same way. These people reacted to a post the competitor shared, so the topic is the original post's topic. Label them `reacted to a post <competitor> shared` in the report. Stop once the day reaches 20 leads.
 
 ## 3. Signal: companies hiring
 
@@ -97,6 +99,8 @@ Open with the signal, in a natural way:
 Keep it personal and specific to them. No `{first_name}`-style templates, no fake compliments, no hard sell.
 
 ## 6. Save
+
+Run the repost fallback (end of step 2) before writing, if the day has fewer than 20 leads.
 
 Write `reports/outbound-YYYY-MM-DD.md` (today's date), hottest signal first:
 

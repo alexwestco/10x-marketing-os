@@ -8,7 +8,7 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
 | **Inbound** | A blog post draft, a listicle to get featured in, a directory to join, a Reddit thread to answer, and a free tool idea. |
 | **Social** | Up to five ideas from posts that took off in your niche in the last 24 hours, each with a LinkedIn and an X version ready to post. |
 
-**Status:** setup, social and inbound are ready. Outbound is coming next.
+**Status:** setup and all three reports are ready. A daily schedule is coming next.
 
 ## What you need
 
@@ -35,11 +35,12 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
    ```
 3. Run setup: `/setup` in Claude Code, `$setup` in Codex.
 
-Setup reads your website and asks about your offer, ideal customer, competitors, writing style and the topics to watch. It saves everything to `config/business.md`.
+Setup reads your website and asks about your offer, ideal customer, competitors, writing style, how you start conversations with leads, and what to watch. It saves everything to `config/business.md`.
 
 ## Daily reports
 
 - **Social:** `/social` in Claude Code, `$social` in Codex. Saves `reports/social-YYYY-MM-DD.md`. About $0.02 to $0.05 in Treg calls a day.
+- **Outbound:** `/outbound` in Claude Code, `$outbound` in Codex. Saves `reports/outbound-YYYY-MM-DD.md`. About $0.30 to $1 a day, mostly finding emails.
 - **Inbound:** `/inbound` in Claude Code, `$inbound` in Codex. Saves `reports/inbound-YYYY-MM-DD.md`. About $0.05 to $0.15 a day, plus about $0.20 on the first run and once a month to refresh backlink data.
 
 ## Your data

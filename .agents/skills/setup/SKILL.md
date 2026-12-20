@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up 10x Marketing OS for the user's business. Checks that Treg is connected, researches their website, competitors and posts, and saves their offer, ideal customer, competitors, voice, social keywords and report email to config/business.md, which every report reads. Use when the user runs setup, wants to start using 10x Marketing OS, or wants to change their business details.
+description: Set up 10x Marketing OS for the user's business. Checks that Treg is connected, researches their website, competitors and posts, and saves their offer, ideal customer, competitors, voice, outreach style, what to watch and report email to config/business.md, which every report reads. Use when the user runs setup, wants to start using 10x Marketing OS, or wants to change their business details.
 ---
 
 # Setup
@@ -93,11 +93,19 @@ Ask: **"What are your LinkedIn and X profiles? I'll learn your writing style fro
 
 Turn what you found into short voice rules: tone, sentence length, structure, emoji use, how posts end, recurring themes. Quote one or two real lines as examples. Show the rules and ask "Accept or edit?".
 
-## 6. Keywords
+Then ask: **"How do you like to start a conversation with a new lead?"** Offer these as choices they can pick or edit: `1. A small gift`, `2. A specific question`, `3. A quick idea for them`, `4. Straight to the point`. If their posts already show how they reach out, suggest that first. The outbound report writes every draft this way.
 
-Pick about 5 short keywords for the topics their buyers and peers post about on LinkedIn and X. The social report searches these every day. Base them on the website, the customer profile and their own posts. Use phrases people actually write, like "cold email" or "agency clients", not product names or long phrases. Avoid words so broad they match unrelated posts.
+## 6. What to watch
 
-Show them as one list and ask "Accept or edit?". No Treg calls needed.
+Suggest three short lists, based on the website, the customer profile and their own posts. No Treg calls needed.
+
+- **Topics (about 5):** what their buyers and peers post about on LinkedIn and X, like "cold email" or "agency clients". The social report searches these. Use phrases people actually write, not product names, and avoid words so broad they match unrelated posts.
+- **Buying phrases (about 5):** short phrases, 2 to 4 words, that someone writes when they need what the user sells, like "need more clients" or "lead gen agency". The outbound report searches these word for word, so long phrases rarely match.
+- **Hiring roles (about 5):** job titles the offer replaces or supports, like "SDR" or "growth marketer". The outbound report looks for companies hiring for these.
+
+Also set the daily limit for hiring leads to 20.
+
+Show all three lists and the limit as one numbered block and ask "Accept or edit?".
 
 ## 7. Report email
 
@@ -127,4 +135,4 @@ Show:
 
 - A five-line summary of the profile
 - What setup cost in Treg calls
-- Next steps: run `/social` for today's post ideas and `/inbound` for today's blog post, listicle, directory, Reddit thread and free tool idea (`$social` and `$inbound` in Codex). The outbound report is coming soon. They can rerun setup any time to change these details.
+- Next steps: run `/outbound` for today's leads, `/inbound` for today's blog post, listicle, directory, Reddit thread and free tool idea, and `/social` for today's post ideas (`$outbound`, `$inbound` and `$social` in Codex). They can rerun setup any time to change these details.

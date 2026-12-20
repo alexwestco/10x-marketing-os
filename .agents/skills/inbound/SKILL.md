@@ -16,7 +16,7 @@ Give the user five things to do today to get found: a blog post, a listicle to g
 
 ## Budget
 
-A normal day costs about $0.05 to $0.15 in Treg calls. The first run, and one run a month after that, also refreshes the stored backlink lists for about $0.20 more. Tell the user the expected cost before starting. Keep a running total from each call's `cost_usd`.
+A normal day costs about $0.05 to $0.10 in Treg calls. The first run, and one run a month after that, also rebuilds the stored lists for about $0.25 more. Tell the user the expected cost before starting. Keep a running total from each call's `cost_usd`.
 
 ## Large Treg results
 
@@ -36,7 +36,7 @@ Rebuild a list when it's missing, older than 30 days, or has nothing left that i
 **Build the keyword list** (only when it needs a rebuild):
 
 - **Competitor gaps.** For each competitor domain, `spyfu.google.domain.ranked_keywords` with `{"query": "<competitor domain>", "compareDomain": "<user domain>", "pageSize": 20, "keywordDifficulty.max": 40, "rank.max": 10, "excludeHomepageKeywords": true}` (about $0.01 each). Keep rows where the user doesn't rank in the top 20.
-- **From the business.** Pick 5 seed phrases from the offer, the customer's problems and the words they use (from the profile). For each, `treg.google.keywords.ideas` with `{"keyword": "<seed>", "limit": 20}` (about $0.001 to $0.015). Then get volume and difficulty for the best 30 in one call: `treg.google.keywords.volume` with `{"keywords": [...]}`.
+- **From the business.** Pick 5 seed phrases from the offer, the customer's problems and the words they use (from the profile). For each, `treg.google.keywords.ideas` with `{"keyword": "<seed>", "limit": 20}` (about $0.001 to $0.015). These come back without volume. Get volume and difficulty for the best 30 in one call with `serpstat.google.keywords.volume` (check its params with `catalog_get`; US database is `g_us`; about $0.0005 per keyword found). Don't use the routed `treg.google.keywords.volume`: it can cost $0.09 a call.
 
 Keep keywords that are a question or problem the user's buyers have, with some search volume and difficulty under 40. Drop brand names, competitor names, jobs and anything off-topic. Save the list.
 
@@ -52,20 +52,25 @@ Keep keywords that are a question or problem the user's buyers have, with some s
 
 **Find candidates:**
 
-- Search Google for 2 or 3 "best" lists in the user's category, e.g. `"best lead generation services for agencies"`, with `treg.google.serp.organic` (about $0.001 each). Keep articles that rank lists of tools, services or companies, not the competitors' own pages.
-- Add pages from the stored backlinks: referring domains of competitors whose names look like blogs or reviews.
+- Search Google for 2 or 3 "best" lists in the user's category, e.g. `"best lead generation services for agencies"`, with `treg.google.serp.organic` (about $0.001 each). Keep articles that rank lists of tools, services or companies, not the competitors' own pages. Searches can return unrelated pages that share words, so check each result is really about the user's category.
+- Add pages from the stored backlinks: software vendors' blogs that link to several competitors (e.g. a sales tool linking to 5 agencies) usually have a "best agencies" or "best tools" post.
+
+Many lists are written by a vendor who ranks itself #1. They're still worth pitching, but prefer lists from neutral publishers when there's a choice.
 
 **Pick 1** that doesn't list the user yet and isn't in the seen list. Prefer pages that rank high and list at least one competitor. Read the page with `treg.web.extract` (about $0.001) to check the user isn't on it and to find the author.
 
-**Find the contact:** the author's name from the page. For their email, use `treg.people.email.find` (about $0.001; give it the author's LinkedIn URL if the page links one, otherwise name and site domain). If there's no author, look for the site owner or editor. If no email turns up, give the site's contact page.
+**Find the contact:** the author's name from the page. For their email, use `treg.people.email.find` (about $0.001; give it the author's LinkedIn URL if the page links one, otherwise name and site domain). If there's no author, look for the site owner or editor. If no email turns up, give the site's contact page, and name a backup list that has a named author with an email.
 
 **Write the pitch:** a short, personal email in the user's voice. Lead with a gift that's already theirs (a free month, a lead list, whatever fits the offer), say in one line what makes the user different from the others on the list, and suggest a ready-to-paste blurb. Under 120 words.
 
 ## 3. Directory
 
-**Find candidates** from the stored backlinks (build them if needed): for each competitor domain and the user's domain, `seranking.web.linking_domains.list` with `{"target": "<domain>", "mode": "domain", "limit": 100}` (about $0.018 each). A domain that links to 3 or more competitors is a likely directory, review site or list.
+**Find candidates two ways:**
 
-Drop spam: auto-generated directories, link farms, casino, adult or foreign-language sites unrelated to the user's market, and anything with very low authority. Drop domains that already link to the user.
+- From the stored backlinks (build them if needed): for each competitor domain and the user's domain, `seranking.web.linking_domains.list` with `{"target": "<domain>", "mode": "domain", "limit": 100, "order_by": "domain_inlink_rank"}` (about $0.018 each). Without `order_by` it returns the newest domains, not the strongest. A domain that links to 3 or more competitors is a candidate. Most will be vendor blogs, not directories: those go to the listicle section instead.
+- From Google: `treg.google.serp.organic` for `"<category> directory"` and `"top <category> companies"`. Directories like Clutch, G2, GoodFirms, Capterra and SaaSHub often show up here and not in the backlinks.
+
+Drop spam: auto-generated "*directory" sites, link shorteners, link farms, casino, adult or foreign-language sites unrelated to the user's market, and anything with very low authority. Drop subdomains of site builders (`*.webflow.io`, `*.notion.site` and similar): they inherit the builder's authority. Drop domains that already link to the user.
 
 **Pick 1** unseen directory with the highest authority that fits the user's business. Open its submit or "add listing" page with `treg.web.extract` to check how to join and whether it's free or paid.
 
@@ -73,7 +78,9 @@ Drop spam: auto-generated directories, link farms, casino, adult or foreign-lang
 
 ## 4. Reddit
 
-Search Reddit for fresh posts about the user's problem: `treg.reddit.search.posts` with `{"q": "<phrase>", "sort": "new"}` (about $0.001 to $0.002) for 3 to 5 phrases taken from the customer's problems and the social keywords.
+Search Reddit for fresh posts about the user's problem: `treg.reddit.search.posts` with `{"q": "\"<phrase>\" <word>", "sort": "new"}` (about $0.001 to $0.002) for 3 to 5 phrases taken from the customer's problems and the social keywords, e.g. `"\"cold email\" agency"`. Keep the phrase in quotes: unquoted words match anything and only cover the last half hour.
+
+Search results don't include the post text. Get it for the promising ones with `treg.reddit.post.detail` and `{"post_id": "t3_<id>"}` (the id from the post URL; a URL or a bare id fails). Never read Reddit pages with `treg.web.extract`: it gets a login wall and still charges.
 
 Keep posts that:
 
@@ -82,13 +89,13 @@ Keep posts that:
 - are in a subreddit where the user's buyers hang out, and
 - are still open (not locked or removed).
 
-**Pick 1**, the most active (comments and upvotes). Read the thread if you can, so the reply doesn't repeat what others said.
+**Pick 1**, the most active (comments and upvotes). If it has comments, read them with `treg.reddit.post.detail`, so the reply doesn't repeat what others said.
 
 **Write the reply** in the user's voice: answer first, practical, with a real number from the profile where it fits. No link and no pitch. Reddit removes promotion fast.
 
 ## 5. Free tool idea
 
-Find keywords with tool intent for the user's buyers: `treg.google.keywords.ideas` with seeds like `"<topic> generator"`, `"<topic> calculator"`, `"<topic> checker"`, `"<topic> template"` or `"<topic> list"` (2 or 3 calls). Get volume for the promising ones with `treg.google.keywords.volume`.
+Find keywords with tool intent for the user's buyers: `treg.google.keywords.ideas` with seeds like `"<topic> generator"`, `"<topic> calculator"`, `"<topic> checker"`, `"<topic> template"` or `"<topic> list"` (2 or 3 calls). Get volume for the promising ones with `serpstat.google.keywords.volume`. Prefer ideas that lead naturally to the offer over the biggest volume: a huge keyword owned by a competitor's free tool is hard to win and won't bring buyers.
 
 **Pick 1** unseen idea with real volume that leads naturally to the user's offer. Give:
 

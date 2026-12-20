@@ -41,6 +41,10 @@ Profile version: 1
 - Example messages or posts:
 - User's own profiles (LinkedIn, X):
 
+## Social
+
+- Keywords:
+
 ## Reports
 
 - Send reports to:

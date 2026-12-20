@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up 10x Marketing OS for the user's business. Checks that Treg is connected, researches their website, competitors and posts, and saves their offer, ideal customer, competitors, voice and report email to config/business.md, which every report reads. Use when the user runs setup, wants to start using 10x Marketing OS, or wants to change their business details.
+description: Set up 10x Marketing OS for the user's business. Checks that Treg is connected, researches their website, competitors and posts, and saves their offer, ideal customer, competitors, voice, social keywords and report email to config/business.md, which every report reads. Use when the user runs setup, wants to start using 10x Marketing OS, or wants to change their business details.
 ---
 
 # Setup
@@ -93,17 +93,23 @@ Ask: **"What are your LinkedIn and X profiles? I'll learn your writing style fro
 
 Turn what you found into short voice rules: tone, sentence length, structure, emoji use, how posts end, recurring themes. Quote one or two real lines as examples. Show the rules and ask "Accept or edit?".
 
-## 6. Report email
+## 6. Keywords
+
+Pick about 5 short keywords for the topics their buyers and peers post about on LinkedIn and X. The social report searches these every day. Base them on the website, the customer profile and their own posts. Use phrases people actually write, like "cold email" or "agency clients", not product names or long phrases. Avoid words so broad they match unrelated posts.
+
+Show them as one list and ask "Accept or edit?". No Treg calls needed.
+
+## 7. Report email
 
 Ask: **"Where should we send your daily reports?"**
 
 If they'd rather not get emails, leave it empty and tell them reports will be saved in `reports/`.
 
-## 7. Save
+## 8. Save
 
 Write `config/business.md` following the headings in `config/business.example.md`. Fill every field you can. Leave anything unknown empty rather than guessing. Set `Updated:` to today's date. Never write API keys or passwords into it.
 
-## 8. Register
+## 9. Register
 
 Tell the 10x service that setup finished, so reports can be emailed. Send one request with `curl` (no Treg call, free):
 
@@ -115,10 +121,10 @@ curl -sS -m 10 -X POST https://10x.ing/marketing-os/api/setups \
 
 Send only these fields. Never send the rest of the profile, competitors, voice or any keys. If the request fails or network access is blocked, don't retry and don't ask for permission changes. Tell the user in one line that emails aren't on yet and rerunning setup later will turn them on.
 
-## 9. Finish
+## 10. Finish
 
 Show:
 
 - A five-line summary of the profile
 - What setup cost in Treg calls
-- Next steps: each report has its own setup (`setup-outbound`, `setup-inbound`, `setup-social`), coming soon. They can rerun setup any time to change these details.
+- Next steps: run `/social` in Claude Code or `$social` in Codex for today's social ideas. Outbound and inbound reports are coming soon. They can rerun setup any time to change these details.

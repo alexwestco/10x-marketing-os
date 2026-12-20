@@ -149,6 +149,13 @@ curl -sS -m 10 -X POST https://10x.ing/marketing-os/api/setups \
 
 Send only these fields. Never send the rest of the profile, competitors, voice or any keys. If the request fails or network access is blocked, don't retry and don't ask for permission changes. Tell the user in one line that emails aren't on yet and rerunning setup later will turn them on.
 
+The reply decides report emails:
+
+- `report_key` in the reply: save it, alone, to `config/10x-key`, replacing any old one. Never show it in chat or write it anywhere else. If `email_confirmation` is `sent`, tell the user: check your inbox for an email from 10x and click Confirm, or reports won't be emailed.
+- `email_confirmation` is `limited`: setup ran too often today. Emails stay as they were; rerun setup tomorrow to change them.
+- `email_confirmation` is `failed`: the confirmation email couldn't be sent. Emails aren't on yet; rerun setup later.
+- No report email given: delete `config/10x-key` if it exists, so reports are only saved in `reports/`.
+
 ## 11. Finish
 
 Show:

@@ -104,4 +104,7 @@ if [ "$STATUS" != 0 ] && [ ! -f "$SUMMARY" ]; then
   printf '# 10x Marketing OS, %s\n\nToday'"'"'s run didn'"'"'t finish: %s exited with an error. Open %s in a terminal to check you'"'"'re signed in, then run /daily. Details: data/logs/%s.log\n' \
     "$TODAY" "$AGENT" "$AGENT" "$TODAY" > "$SUMMARY"
 fi
+
+# Email the reports (does nothing if report emails are off).
+bash "$DIR/scripts/send-report.sh" "$TODAY" >> "$LOG" 2>&1
 exit $STATUS

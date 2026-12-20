@@ -79,6 +79,9 @@ try {
     New-Item -ItemType Directory -Force -Path (Join-Path $Dir "reports") | Out-Null
     Set-Content -Path $Summary -Value "# 10x Marketing OS, $Today`n`nToday's run didn't finish: $Agent exited with an error. Open $Agent in a terminal to check you're signed in, then run /daily. Details: data\logs\$Today.log"
   }
+
+  # Email the reports (does nothing if report emails are off).
+  & (Join-Path $Dir "scripts\send-report.ps1") -Date $Today *>> $Log
   exit $Status
 }
 finally {

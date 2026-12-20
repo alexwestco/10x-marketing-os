@@ -14,7 +14,7 @@ Open-source marketing OS for agencies and SaaS. It runs as agent skills in Claud
 | `config/` | User | Their business, voice and settings. Never committed, never overwritten by updates. |
 | `data/` | User | Items already shown, so reports don't repeat. Never committed. |
 | `reports/` | User | Daily reports. Never committed. |
-| `scripts/` | Project | The daily schedule: `install-schedule` turns it on or off, `daily` runs it. |
+| `scripts/` | Project | The daily schedule: `install-schedule` turns it on or off, `daily` runs it, `send-report` emails the day's reports. |
 
 ## Rules
 

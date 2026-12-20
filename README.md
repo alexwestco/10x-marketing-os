@@ -8,7 +8,7 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
 | **Inbound** | A blog post draft, a listicle to get featured in, a directory to join, a Reddit thread to answer, and a free tool idea. |
 | **Social** | Up to five ideas from posts that took off in your niche in the last 24 hours, each with a LinkedIn and an X version ready to post. |
 
-**Status:** setup, all three reports and the daily schedule are ready. Emailed reports are coming next.
+**Status:** setup, all three reports, the daily schedule and report emails are ready.
 
 ## What you need
 
@@ -39,7 +39,7 @@ Setup reads your website and asks about your offer, ideal customer, competitors,
 
 ## Daily reports
 
-Every day at 7am (you pick the time in setup), your computer runs all three reports in the background and saves a short summary to `reports/YYYY-MM-DD.md`. If it's asleep or off then, they run as soon as it's back on. Before each run it updates the skills from this repo, and the summary says what's new. Runs stop at your daily Treg limit, $3 by default.
+Every day at 7am (you pick the time in setup), your computer runs all three reports in the background, saves a short summary to `reports/YYYY-MM-DD.md` and emails you the summary with all three reports. If it's asleep or off then, they run as soon as it's back on. Before each run it updates the skills from this repo, and the summary says what's new. Runs stop at your daily Treg limit, $3 by default.
 
 The background run can only call Treg and write to `config/`, `data/` and `reports/`. To turn it off:
 
@@ -59,5 +59,5 @@ Run all three by hand with `/daily` in Claude Code or `$daily` in Codex, or one 
 
 - `config/`, `data/` and `reports/` stay on your machine and are never committed.
 - When setup finishes, it sends your website, company name, business type, report email and which agent you use (Claude Code or Codex) to the 10x service, so we know setup worked and where to send reports. Nothing else from your profile is sent.
-- Daily reports are emailed to you by the 10x service, which keeps a copy so we can improve the reports and drafts. A copy includes the leads and drafts in it.
+- Daily reports are emailed to you by the 10x service once you click Confirm in the email it sends after setup. It keeps a copy, including the leads and drafts, so we can improve the reports.
 - Don't want that? Leave the email empty in setup, and reports are only saved in `reports/`.

@@ -8,7 +8,7 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
 | **Inbound** | A blog post draft, a listicle to get featured in, a directory to join, a Reddit thread to answer, and a free tool idea. |
 | **Social** | Up to five ideas from posts that took off in your niche in the last 24 hours, each with a LinkedIn and an X version ready to post. |
 
-**Status:** setup and all three reports are ready. A daily schedule is coming next.
+**Status:** setup, all three reports and the daily schedule are ready. Emailed reports are coming next.
 
 ## What you need
 
@@ -17,7 +17,7 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
 
 ## Install
 
-1. Clone this repo and open the folder in Claude Code or Codex.
+1. Clone this repo and open the folder in Claude Code or Codex. On a Mac, keep it outside Desktop, Documents, Downloads and iCloud Drive (for example `~/10x-marketing-os`): macOS blocks the daily schedule from reading those folders.
 2. Connect Treg.
 
    Claude Code:
@@ -35,9 +35,21 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
    ```
 3. Run setup: `/setup` in Claude Code, `$setup` in Codex.
 
-Setup reads your website and asks about your offer, ideal customer, competitors, writing style, how you start conversations with leads, and what to watch. It saves everything to `config/business.md`.
+Setup reads your website and asks about your offer, ideal customer, competitors, writing style, how you start conversations with leads, and what to watch. It saves everything to `config/business.md` and turns on the daily schedule.
 
 ## Daily reports
+
+Every day at 7am (you pick the time in setup), your computer runs all three reports in the background and saves a short summary to `reports/YYYY-MM-DD.md`. If it's asleep or off then, they run as soon as it's back on. Before each run it updates the skills from this repo, and the summary says what's new. Runs stop at your daily Treg limit, $3 by default.
+
+The background run can only call Treg and write to `config/`, `data/` and `reports/`. To turn it off:
+
+```bash
+bash scripts/install-schedule.sh --remove
+```
+
+On Windows: `scripts\install-schedule.ps1 -Remove`.
+
+Run all three by hand with `/daily` in Claude Code or `$daily` in Codex, or one at a time:
 
 - **Social:** `/social` in Claude Code, `$social` in Codex. Saves `reports/social-YYYY-MM-DD.md`. About $0.02 to $0.05 in Treg calls a day.
 - **Outbound:** `/outbound` in Claude Code, `$outbound` in Codex. Saves `reports/outbound-YYYY-MM-DD.md`. About $0.30 to $1 a day, mostly finding emails.

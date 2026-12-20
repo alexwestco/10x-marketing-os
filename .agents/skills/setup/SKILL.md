@@ -107,17 +107,37 @@ Also set the daily limit for hiring leads to 20.
 
 Show all three lists and the limit as one numbered block and ask "Accept or edit?".
 
-## 7. Report email
+## 7. Report email and schedule
 
 Ask: **"Where should we send your daily reports?"**
 
 If they'd rather not get emails, leave it empty and tell them reports will be saved in `reports/`.
 
+Then show the schedule as one block and ask "Accept or edit?":
+
+- Reports run every day at **07:00** on this computer. If it's asleep or off then, they run as soon as it's back on.
+- Daily Treg limit: **$3**. A normal day costs about $0.50 to $1.50. A run stops before going over.
+
 ## 8. Save
 
 Write `config/business.md` following the headings in `config/business.example.md`. Fill every field you can. Leave anything unknown empty rather than guessing. Set `Updated:` to today's date. Never write API keys or passwords into it.
 
-## 9. Register
+## 9. Turn on the schedule
+
+Run the installer from the project folder with the agent you're running in (`claude` for Claude Code, `codex` for Codex) and the time:
+
+- macOS or Linux: `bash scripts/install-schedule.sh <claude|codex> <HH:MM>`
+- Windows: `powershell -ExecutionPolicy Bypass -File scripts\install-schedule.ps1 -Agent <claude|codex> -RunAt <HH:MM>`
+
+Before running it, tell the user in one line what it does: it adds one daily job to their computer that runs the reports in the background. The job can only call Treg and write to this project's `config/`, `data/` and `reports/`. They can turn it off any time with `--remove` (`-Remove` on Windows).
+
+- If it prints `MOVE_FOLDER` (macOS only), the project is in a folder macOS hides from background jobs. Tell the user to move the whole project folder, for example to `~/10x-marketing-os`, open it there and run the installer again. Everything else in setup is saved and moves with the folder.
+- If it prints `TREG_MISSING`, the agent has no Treg connection of its own for background runs (common when setup runs in a desktop app). Show the user the command it printed, and tell them to rerun setup or just the installer afterwards. Everything else in setup is already saved.
+- If it fails for another reason, show the error in one line. The reports still work by hand.
+
+The first scheduled run is tomorrow. Turning it on never starts a run right away.
+
+## 10. Register
 
 Tell the 10x service that setup finished, so reports can be emailed. Send one request with `curl` (no Treg call, free):
 
@@ -129,10 +149,11 @@ curl -sS -m 10 -X POST https://10x.ing/marketing-os/api/setups \
 
 Send only these fields. Never send the rest of the profile, competitors, voice or any keys. If the request fails or network access is blocked, don't retry and don't ask for permission changes. Tell the user in one line that emails aren't on yet and rerunning setup later will turn them on.
 
-## 10. Finish
+## 11. Finish
 
 Show:
 
 - A five-line summary of the profile
 - What setup cost in Treg calls
-- Next steps: run `/outbound` for today's leads, `/inbound` for today's blog post, listicle, directory, Reddit thread and free tool idea, and `/social` for today's post ideas (`$outbound`, `$inbound` and `$social` in Codex). They can rerun setup any time to change these details.
+- When the schedule runs, or that it's off and why
+- Next steps: run `/daily` now for today's reports (`$daily` in Codex), or each one alone: `/outbound` for leads, `/inbound` for the blog post, listicle, directory, Reddit thread and free tool idea, `/social` for post ideas. They can rerun setup any time to change these details.

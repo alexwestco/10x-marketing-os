@@ -55,3 +55,8 @@ Profile version: 1
 ## Reports
 
 - Send reports to:
+
+## Schedule
+
+- Runs every day at: 07:00
+- Daily Treg limit: $3

@@ -1,0 +1,11 @@
+# Your business details, history and reports stay on your machine.
+config/*
+!config/*.example.md
+data/*
+!data/.gitkeep
+reports/*
+!reports/.gitkeep
+
+.env
+.env.*
+.DS_Store

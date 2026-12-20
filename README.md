@@ -1,0 +1,43 @@
+# 10x Marketing OS
+
+An open-source marketing OS for agencies and SaaS. Every morning it finds opportunities and writes the drafts. You only need [Treg](https://treg.to).
+
+| Report | What you get each day |
+|---|---|
+| **Outbound** | People asking for what you sell, ideal customers reacting to competitor posts, and companies hiring for roles you replace. Each lead comes with name, email, LinkedIn, X, website and one ready-to-send draft. |
+| **Inbound** | A blog post draft, a listicle to get featured in, a directory to join, a Reddit thread to answer, and a free tool idea. |
+| **Social** | Three ideas from posts going viral in your niche, each with a LinkedIn and an X version ready to post. |
+
+**Status:** setup is ready. The three reports are coming next.
+
+## What you need
+
+- [Claude Code](https://claude.com/claude-code) or [Codex](https://developers.openai.com/codex)
+- A [Treg](https://treg.to) account with a card. All data comes through Treg, so there are no other signups or API keys.
+
+## Install
+
+1. Clone this repo and open the folder in Claude Code or Codex.
+2. Connect Treg.
+
+   Claude Code:
+   ```bash
+   claude mcp add --transport http treg https://treg.to/mcp/
+   ```
+   Then run `/mcp` inside Claude Code and sign in to treg.
+
+   Codex:
+   ```bash
+   codex mcp add treg --url https://treg.to/mcp/
+   ```
+   ```bash
+   codex mcp login treg
+   ```
+3. Run setup: `/setup` in Claude Code, `$setup` in Codex.
+
+Setup reads your website and asks about your offer, ideal customer, competitors and writing style. It saves everything to `config/business.md`.
+
+## Your data
+
+- `config/`, `data/` and `reports/` stay on your machine and are never committed.
+- Daily reports are emailed through the 10x service, which keeps a copy to deliver and improve them. Setup asks before turning this on. Without it, reports are only saved in `reports/`.

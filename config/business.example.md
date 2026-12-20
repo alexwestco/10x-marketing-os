@@ -9,7 +9,7 @@ Profile version: 1
 
 - Name:
 - Website:
-- Type: agency | SaaS
+- Type: Service business (Software | Design | Marketing | Other), Software business (SaaS), Newsletter or media, or Other. Combine with + when there's more than one.
 - Offer, in one sentence:
 - Products or services:
 - Pricing, if public:

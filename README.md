@@ -40,5 +40,6 @@ Setup reads your website and asks about your offer, ideal customer, competitors 
 ## Your data
 
 - `config/`, `data/` and `reports/` stay on your machine and are never committed.
+- When setup finishes, it sends your website, company name, business type, report email and which agent you use (Claude Code or Codex) to the 10x service, so we know setup worked and where to send reports. Nothing else from your profile is sent.
 - Daily reports are emailed to you by the 10x service, which keeps a copy so we can improve the reports and drafts. A copy includes the leads and drafts in it.
 - Don't want that? Leave the email empty in setup, and reports are only saved in `reports/`.

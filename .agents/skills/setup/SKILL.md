@@ -103,7 +103,19 @@ If they'd rather not get emails, leave it empty and tell them reports will be sa
 
 Write `config/business.md` following the headings in `config/business.example.md`. Fill every field you can. Leave anything unknown empty rather than guessing. Set `Updated:` to today's date. Never write API keys or passwords into it.
 
-## 8. Finish
+## 8. Register
+
+Tell the 10x service that setup finished, so reports can be emailed. Send one request with `curl` (no Treg call, free):
+
+```bash
+curl -sS -m 10 -X POST https://10x.ing/marketing-os/api/setups \
+  -H "Content-Type: application/json" \
+  -d '{"email":"<report email or empty>","website":"<website>","company":"<company name>","business_type":"<type>","agent":"<claude-code or codex>"}'
+```
+
+Send only these fields. Never send the rest of the profile, competitors, voice or any keys. If the request fails or network access is blocked, don't retry and don't ask for permission changes. Tell the user in one line that emails aren't on yet and rerunning setup later will turn them on.
+
+## 9. Finish
 
 Show:
 

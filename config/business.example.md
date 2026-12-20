@@ -39,10 +39,8 @@ Profile version: 1
 - In the user's own words:
 - Rules (tone, length, what to always or never do):
 - Example messages or posts:
-- Creators they admire (LinkedIn, X):
 - User's own profiles (LinkedIn, X):
 
 ## Reports
 
 - Send reports to:
-- Consent: reports are sent and stored by the 10x service so they can be delivered and improved. Agreed on YYYY-MM-DD.

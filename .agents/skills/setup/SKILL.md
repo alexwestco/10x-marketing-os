@@ -93,26 +93,17 @@ Ask: **"What are your LinkedIn and X profiles? I'll learn your writing style fro
 
 Turn what you found into short voice rules: tone, sentence length, structure, emoji use, how posts end, recurring themes. Quote one or two real lines as examples. Show the rules and ask "Accept or edit?".
 
-## 6. Creators
+## 6. Report email
 
-Ask: **"Which creators do you admire or want to sound like? Names or profile links are fine."**
+Ask: **"Where should we send your daily reports?"**
 
-- If they name some, find each creator's LinkedIn and X profiles with Treg and confirm you have the right person.
-- If they're not sure, leave it empty and tell them `setup-social` will suggest creators from their niche later.
+If they'd rather not get emails, leave it empty and tell them reports will be saved in `reports/`.
 
-## 7. Report email
-
-Ask where to send the daily reports. Tell them plainly, in your own words:
-
-> Reports are sent and stored by the 10x service, so they can be delivered to you and improved over time. Copies include the leads and drafts in them.
-
-Giving the email counts as agreeing. Save it with today's date as the date they agreed. If they don't want this, leave the email empty and tell them reports will only be saved in `reports/`.
-
-## 8. Save
+## 7. Save
 
 Write `config/business.md` following the headings in `config/business.example.md`. Fill every field you can. Leave anything unknown empty rather than guessing. Set `Updated:` to today's date. Never write API keys or passwords into it.
 
-## 9. Finish
+## 8. Finish
 
 Show:
 

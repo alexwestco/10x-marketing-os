@@ -40,4 +40,5 @@ Setup reads your website and asks about your offer, ideal customer, competitors 
 ## Your data
 
 - `config/`, `data/` and `reports/` stay on your machine and are never committed.
-- Daily reports are emailed through the 10x service, which keeps a copy to deliver and improve them. Setup asks before turning this on. Without it, reports are only saved in `reports/`.
+- Daily reports are emailed to you by the 10x service, which keeps a copy so we can improve the reports and drafts. A copy includes the leads and drafts in it.
+- Don't want that? Leave the email empty in setup, and reports are only saved in `reports/`.

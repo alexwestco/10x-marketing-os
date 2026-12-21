@@ -1,6 +1,6 @@
 #!/bin/bash
 # 10x Marketing OS: daily run for macOS and Linux.
-# Started by the system scheduler at the set time, on wake and at login.
+# Started by the system scheduler at the set time, on wake, at login and (on a Mac) every 10 minutes.
 # Safe to start any number of times: it runs at most once a day, and never before the set time.
 # Usage: scripts/daily.sh [--dry-run]   (--dry-run checks everything but doesn't start the agent)
 
@@ -38,6 +38,13 @@ if [ "$((10#$NOW))" -lt "$((10#$START))" ]; then
   exit 0
 fi
 
+# On a Mac, wait until it's really in use. With the lid shut it wakes for about 40 seconds
+# every 15 minutes (Power Nap): too short for a run, and the screen is off (no Graphics).
+if [ "$(uname -s)" = "Darwin" ] && ! pmset -g systemstate 2>/dev/null | grep -q Graphics; then
+  [ "$DRY_RUN" = 1 ] && echo "Background wake: waits until the Mac is in use."
+  exit 0
+fi
+
 # One run at a time (wake and login can fire together).
 LOCK="$DIR/data/.daily.lock"
 if ! mkdir "$LOCK" 2>/dev/null; then
@@ -72,12 +79,18 @@ if [ "$DRY_RUN" = 1 ]; then
   exit 0
 fi
 
+# Give up on a Treg call after 60 seconds instead of Claude Code's 15 minutes (Codex already uses 60).
+export MCP_TOOL_TIMEOUT=60000
+# On a Mac, don't let it go to sleep in the middle of a run.
+KEEP_AWAKE=()
+[ "$(uname -s)" = "Darwin" ] && KEEP_AWAKE=(caffeinate -i)
+
 # Mark today first, so a failing run is never retried again and again.
 echo "$TODAY" > "$DIR/data/last-run"
 
 case "$AGENT" in
   claude)
-    "$AGENT_BIN" -p "$PROMPT" \
+    ${KEEP_AWAKE[@]+"${KEEP_AWAKE[@]}"} "$AGENT_BIN" -p "$PROMPT" \
       --permission-mode dontAsk \
       --allowedTools "mcp__treg" "Skill" "Read" "Glob" "Grep" \
         "Edit(./reports/**)" \
@@ -87,7 +100,7 @@ case "$AGENT" in
       >> "$LOG" 2>&1
     ;;
   codex)
-    "$AGENT_BIN" exec -C "$DIR" --sandbox workspace-write -c 'approval_policy="never"' "$PROMPT" >> "$LOG" 2>&1
+    ${KEEP_AWAKE[@]+"${KEEP_AWAKE[@]}"} "$AGENT_BIN" exec -C "$DIR" --sandbox workspace-write -c 'approval_policy="never"' "$PROMPT" >> "$LOG" 2>&1
     ;;
   *)
     log "Unknown AGENT '$AGENT' in config/schedule.env."

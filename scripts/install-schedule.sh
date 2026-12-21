@@ -91,6 +91,7 @@ if [ "$OS" = "Darwin" ]; then
   <key>StartCalendarInterval</key>
   <dict><key>Hour</key><integer>$HOUR</integer><key>Minute</key><integer>$MINUTE</integer></dict>
   <key>RunAtLoad</key><true/>
+  <key>StartInterval</key><integer>600</integer>
   <key>EnvironmentVariables</key>
   <dict><key>PATH</key><string>$BIN_DIR:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
   <key>StandardOutPath</key><string>$DIR/data/logs/scheduler.log</string>

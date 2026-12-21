@@ -39,7 +39,7 @@ Setup reads your website and asks about your offer, ideal customer, competitors,
 
 ## Daily reports
 
-Every day at 7am (you pick the time in setup), your computer runs all three reports in the background, saves a short summary to `reports/YYYY-MM-DD.md` and emails you the summary with all three reports. If it's asleep or off then, they run as soon as it's back on. Before each run it updates the skills from this repo, and the summary says what's new. Runs stop at your daily Treg limit, $3 by default.
+Every day at 7am (you pick the time in setup), your computer runs all three reports in the background, saves a short summary to `reports/YYYY-MM-DD.md` and emails you the summary with all three reports. If it's asleep or off then, they run as soon as you're back on it (a Mac with the lid shut waits until you open it). Before each run it updates the skills from this repo, and the summary says what's new. Runs stop at your daily Treg limit, $3 by default.
 
 The background run can only call Treg and write to `config/`, `data/` and `reports/`. To turn it off:
 

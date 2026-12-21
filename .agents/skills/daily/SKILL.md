@@ -13,6 +13,7 @@ When the prompt says this is an unattended scheduled run, nobody is there to ans
 
 - Never ask a question or wait for an answer. Where a report would ask "Accept or edit?", use your suggestion, save it, and note it in the summary so the user can change it later.
 - If something needs the user (no profile, Treg not connected or logged out, the limit reached), skip what can't be done, say so in the summary in one line with what to do, and finish.
+- If a Treg call times out or errors, retry it once. If it fails again, skip it and carry on.
 - Only read and write files in this project's `config/`, `data/` and `reports/`. Never post, send or submit anything.
 
 ## 1. Check

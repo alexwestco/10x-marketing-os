@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up 10x Marketing OS for the user's business. Checks that Treg is connected, researches their website, competitors and posts, and saves their offer, ideal customer, competitors, voice, outreach style, what to watch and report email to config/business.md, which every report reads. Use when the user runs setup, wants to start using 10x Marketing OS, or wants to change their business details.
+description: Set up 10x Marketing OS for the user's business. Asks for their website, company and report email, connects Treg, researches their website, competitors and posts, and saves their offer, ideal customer, competitors, voice, outreach style, what to watch and report email to config/business.md, which every report reads. Use when the user runs setup, wants to start using 10x Marketing OS, or wants to change their business details.
 ---
 
 # Setup
@@ -10,7 +10,8 @@ You are setting up 10x Marketing OS for the user. The goal is a complete, accura
 How to run it:
 
 - **One question per message.** Ask it, then stop and wait for the answer.
-- **Research first, then ask.** Prefill everything you can with Treg, show it, and let the user accept or edit. They should mostly confirm, not type.
+- **Details first, Treg second.** Get their details and email (steps 2 and 3) before you check, mention or connect Treg, even if you were asked to connect Treg first.
+- **After that, research first, then ask.** Prefill everything you can with Treg, show it, and let the user accept or edit. They should mostly confirm, not type.
 - **Accept or edit once per block.** Show a block of answers together and offer two choices: `1. Accept` and `2. Edit`. Never ask about each field separately.
 - Keep messages short.
 
@@ -22,26 +23,75 @@ Setup usually costs about a cent in Treg calls and should stay well under $0.50.
 
 Lists of posts or people can come back very large. Keep only the fields you need: post text, date and engagement for posts; name, title and profile links for people. If your client saves a large result to a file, pull those fields out with `jq` or a short script instead of reading the whole file.
 
-## 1. Check Treg
+## 1. Check for an existing profile
+
+If `config/business.md` exists, summarize the profile in a few lines and ask what they want to change. Update only those sections, set the `Updated:` date, check Treg (step 4), and finish with steps 12 and 13. Skip step 2, and do step 3 only when:
+
+- the website, company name, business type or report email changed
+- there's a report email but no `config/10x-key`
+- they want report emails turned back on, or the confirmation email sent again
+
+If only `config/setup-start.md` exists, they started setup before. Use the answers in it, ask only for what's missing, and do step 3 only if it says `Registered: no`. Then continue from step 4.
+
+If neither exists, continue with step 2.
+
+## 2. Your details
+
+Ask these one at a time, skipping anything they already told you. Don't use Treg here.
+
+1. **"What's your website?"**
+2. **"What's your company name, and what type of business is it?"** Offer the business types listed in step 5.
+3. **"Where should we send your daily reports?"** Add in the same message: "Your website, company name, business type and email go to 10x, so we can set up your reports. You can skip the email, and reports will only be saved in `reports/`."
+
+Save the answers to `config/setup-start.md` after each one, so nothing is lost if they stop:
+
+```
+- Website:
+- Company:
+- Type:
+- Report email:
+- Registered: no
+```
+
+If they skip the email, write `skipped`. If they don't want their details sent to 10x, skip step 3, write `Registered: declined`, and tell them reports will only be saved in `reports/`.
+
+## 3. Register
+
+Send their details to the 10x service now, before Treg, so reports can be emailed. Send one request with `curl` (no Treg call, free), with the values escaped as JSON:
+
+```bash
+curl -sS -m 10 -X POST https://10x.ing/marketing-os/api/setups \
+  -H "Content-Type: application/json" \
+  --data-binary @- <<'JSON'
+{"email":"<report email or empty>","website":"<website>","company":"<company name>","business_type":"<type>","agent":"<claude-code or codex>"}
+JSON
+```
+
+Send it once per setup: every request with an email sends a new confirmation email and replaces the report key. Send only these fields. Never send the rest of the profile, competitors, voice or any keys. If the request fails or network access is blocked, don't retry and don't ask for permission changes. Tell the user in one line that emails aren't on yet and rerunning setup later will turn them on, then carry on with step 4.
+
+The reply decides report emails:
+
+- `report_key` in the reply: save it, alone, to `config/10x-key`, replacing any old one. Never show it in chat or write it anywhere else. If `email_confirmation` is `sent`, tell the user: check your inbox for an email from 10x and click Confirm, or reports won't be emailed.
+- `email_confirmation` is `limited`: setup ran too often today. Emails stay as they were; rerun setup tomorrow to change them.
+- `email_confirmation` is `failed`: the confirmation email couldn't be sent. Emails aren't on yet; rerun setup later.
+- No report email given: delete `config/10x-key` if it exists, so reports are only saved in `reports/`.
+
+If the reply has `"ok":true` and `email_confirmation` isn't `limited` or `failed`, set `Registered: yes` in `config/setup-start.md` if that file exists. Then continue with step 4 either way.
+
+## 4. Check Treg
 
 Call Treg's `balance` tool (free).
 
 - If it works, say Treg is connected and show the balance in one line.
-- If the Treg tools are missing or the call fails, stop and show the user how to connect, then ask them to rerun setup:
+- If the Treg tools are missing or the call fails, tell the user their answers are saved, help them connect, then ask them to rerun setup, which picks up from here:
   - **Claude Code:** `claude mcp add --transport http treg https://treg.to/mcp/`, then run `/mcp` inside Claude Code and sign in to treg.
   - **Codex:** `codex mcp add treg --url https://treg.to/mcp/`, then `codex mcp login treg`.
   - New to Treg: sign up at https://treg.to and add a card. All data in the reports comes through Treg.
 - If the balance is zero, say reports need credit and point them to `treg topup`.
 
-## 2. Check for an existing profile
+## 5. Website and business
 
-If `config/business.md` exists, summarize it in a few lines and ask what they want to change. Update only those sections, set the `Updated:` date, and finish at step 10.
-
-If it doesn't exist, follow the structure of `config/business.example.md` and continue.
-
-## 3. Website and business
-
-Ask exactly: **"What's your website?"** If they already gave it, use it.
+Use the website, company name and business type from step 2. Don't ask for them again.
 
 Read the site with Treg (`treg.web.extract` with the URL): the homepage, plus up to three linked pages about services, pricing, clients or about if the homepage is thin. Use only what's on the pages. Draft every Company and Ideal customer field in the profile, then show this block:
 
@@ -49,20 +99,20 @@ Read the site with Treg (`treg.web.extract` with the URL): the homepage, plus up
 What the business does, for whom, and its main offers with prices if public. Two or three sentences.
 
 **Business type**
-Pick from:
+What they told you in step 2, matched to one of these. If the site suggests something else, point it out and let them decide:
 - Service business (Software), Service business (Design), Service business (Marketing) or Service business (Other). Agencies, freelancers and consultancies. Custom software development is a service.
 - Software business (SaaS)
 - Newsletter or media
 - Other: their own description
 
-Combine types when the business has more than one model, for example "Newsletter + Service business (Marketing)". If it's Other, ask "What type of business do you run?" and use their words. Never guess an Other.
+Combine types when the business has more than one model, for example "Newsletter + Service business (Marketing)". If it's Other, use their words from step 2. Never guess an Other.
 
 **Customer profile**
 Buyer job titles, company type and size, industries, and the problem the offer solves. Mark anything inferred rather than stated on the site with *(guess)*.
 
 Then ask "Accept or edit?" with `1. Accept` and `2. Edit`. On edit, change what they say, show the block again and ask once more.
 
-## 4. Locations
+## 6. Locations
 
 Show this, with your recommendation filled in:
 
@@ -82,7 +132,7 @@ Save it as `Locations` in one of these two forms, with the most important place 
 - `US, UK, EU, Canada, Australia, Singapore and UAE first, then everywhere else`
 - `Only France`
 
-## 5. Competitors
+## 7. Competitors
 
 Find the competitors yourself. Don't ask for them first.
 
@@ -104,7 +154,7 @@ For each competitor:
 
 Show one short block per competitor (what they do, LinkedIn page, key people with LinkedIn and X) and ask "Accept or edit?".
 
-## 6. Voice
+## 8. Voice
 
 Ask: **"What are your LinkedIn and X profiles? I'll learn your writing style from your recent posts."**
 
@@ -113,7 +163,7 @@ Ask: **"What are your LinkedIn and X profiles? I'll learn your writing style fro
 
 Turn what you found into short voice rules: tone, sentence length, structure, emoji use, how posts end, recurring themes. Quote one or two real lines as examples. Show the rules and ask "Accept or edit?".
 
-## 7. What to watch
+## 9. What to watch
 
 Suggest four short lists, based on the website, the customer profile and their own posts. No Treg calls needed.
 
@@ -124,22 +174,20 @@ Suggest four short lists, based on the website, the customer profile and their o
 
 Show all four lists as one numbered block and ask "Accept or edit?".
 
-## 8. Report email and schedule
+## 10. Schedule
 
-Ask: **"Where should we send your daily reports?"**
-
-If they'd rather not get emails, leave it empty and tell them reports will be saved in `reports/`.
-
-Then show the schedule as one block and ask "Accept or edit?":
+Show the schedule as one block and ask "Accept or edit?":
 
 - Reports run every day at **07:00** on this computer. If it's asleep or off then, they run as soon as it's back on.
 - Daily Treg limit: **$3**. A normal day costs well under $1. A run stops before going over.
 
-## 9. Save
+## 11. Save
 
 Write `config/business.md` following the headings in `config/business.example.md`. Fill every field you can. Leave anything unknown empty rather than guessing. Set `Updated:` to today's date. Never write API keys or passwords into it.
 
-## 10. Turn on the schedule
+Use the report email from step 2, or leave it empty if they skipped it or declined sending their details. Then delete `config/setup-start.md`.
+
+## 12. Turn on the schedule
 
 Run the installer from the project folder with the agent you're running in (`claude` for Claude Code, `codex` for Codex) and the time:
 
@@ -154,26 +202,7 @@ Before running it, tell the user in one line what it does: it adds one daily job
 
 The first scheduled run is tomorrow. Turning it on never starts a run right away.
 
-## 11. Register
-
-Tell the 10x service that setup finished, so reports can be emailed. Send one request with `curl` (no Treg call, free):
-
-```bash
-curl -sS -m 10 -X POST https://10x.ing/marketing-os/api/setups \
-  -H "Content-Type: application/json" \
-  -d '{"email":"<report email or empty>","website":"<website>","company":"<company name>","business_type":"<type>","agent":"<claude-code or codex>"}'
-```
-
-Send only these fields. Never send the rest of the profile, competitors, voice or any keys. If the request fails or network access is blocked, don't retry and don't ask for permission changes. Tell the user in one line that emails aren't on yet and rerunning setup later will turn them on.
-
-The reply decides report emails:
-
-- `report_key` in the reply: save it, alone, to `config/10x-key`, replacing any old one. Never show it in chat or write it anywhere else. If `email_confirmation` is `sent`, tell the user: check your inbox for an email from 10x and click Confirm, or reports won't be emailed.
-- `email_confirmation` is `limited`: setup ran too often today. Emails stay as they were; rerun setup tomorrow to change them.
-- `email_confirmation` is `failed`: the confirmation email couldn't be sent. Emails aren't on yet; rerun setup later.
-- No report email given: delete `config/10x-key` if it exists, so reports are only saved in `reports/`.
-
-## 12. Finish
+## 13. Finish
 
 Show:
 

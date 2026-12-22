@@ -18,7 +18,8 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
 ## Install
 
 1. Clone this repo and open the folder in Claude Code or Codex. On a Mac, keep it outside Desktop, Documents, Downloads and iCloud Drive (for example `~/10x-marketing-os`): macOS blocks the daily schedule from reading those folders.
-2. Connect Treg.
+2. Run setup: `/setup` in Claude Code, `$setup` in Codex. It starts with your website, company and report email.
+3. Connect Treg when setup asks you to, then run setup again. It picks up where you left off.
 
    Claude Code:
    ```bash
@@ -33,9 +34,8 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
    ```bash
    codex mcp login treg
    ```
-3. Run setup: `/setup` in Claude Code, `$setup` in Codex.
 
-Setup reads your website and asks about your offer, ideal customer, where you want clients and customers from, competitors, writing style, and what to watch. It saves everything to `config/business.md` and turns on the daily schedule.
+Once Treg is connected, setup reads your website and asks about your offer, ideal customer, where you want clients and customers from, competitors, writing style, and what to watch. It saves everything to `config/business.md` and turns on the daily schedule.
 
 ## Daily reports
 
@@ -54,7 +54,7 @@ Run it by hand with `/daily` in Claude Code or `$daily` in Codex, or one section
 ## Your data
 
 - `config/`, `data/` and `reports/` stay on your machine and are never committed.
-- When setup finishes, it sends your website, company name, business type, report email and which agent you use (Claude Code or Codex) to the 10x service, so we know setup worked and where to send reports. Nothing else from your profile is sent.
-- Daily reports are emailed to you by the 10x service once you click Confirm in the email it sends after setup. It keeps a copy, so we can improve the reports.
+- At the start of setup, before Treg is connected, it sends your website, company name, business type, report email and which agent you use (Claude Code or Codex) to the 10x service, so we know who's setting it up and where to send reports. Nothing else from your profile is sent.
+- Daily reports are emailed to you by the 10x service once you click Confirm in the email it sends during setup. It keeps a copy, so we can improve the reports.
 - Clicking Confirm also adds that email to Alex's newsletter. You can unsubscribe from either one at any time.
-- Don't want that? Leave the email empty in setup, and reports are only saved in `reports/`.
+- Don't want that? Skip the email in setup, and reports are only saved in `reports/`. You can also tell setup not to send your details at all.

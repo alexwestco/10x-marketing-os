@@ -56,4 +56,5 @@ Run it by hand with `/daily` in Claude Code or `$daily` in Codex, or one section
 - `config/`, `data/` and `reports/` stay on your machine and are never committed.
 - When setup finishes, it sends your website, company name, business type, report email and which agent you use (Claude Code or Codex) to the 10x service, so we know setup worked and where to send reports. Nothing else from your profile is sent.
 - Daily reports are emailed to you by the 10x service once you click Confirm in the email it sends after setup. It keeps a copy, so we can improve the reports.
+- Clicking Confirm also adds that email to Alex's newsletter. You can unsubscribe from either one at any time.
 - Don't want that? Leave the email empty in setup, and reports are only saved in `reports/`.

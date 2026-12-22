@@ -49,7 +49,7 @@ bash scripts/install-schedule.sh --remove
 
 On Windows: `scripts\install-schedule.ps1 -Remove`.
 
-Run it by hand with `/daily` in Claude Code or `$daily` in Codex, or one section at a time with `/outbound`, `/inbound` (SEO & AEO) or `/social`. A day costs well under $1 in Treg calls.
+Run it by hand with `/daily` in Claude Code or `$daily` in Codex, or one section at a time with `/outbound`, `/inbound` (SEO & AEO) or `/social`. A day costs well under $1 in Treg calls, and the price is on the last line of every report.
 
 ## Your data
 

@@ -16,13 +16,15 @@ One file a day: `reports/YYYY-MM-DD.md`. Three sections, always in this order. E
 ## Social media
 
 1. ...
+
+Price: $0.12 in Treg data
 ```
 
-Each section is one numbered list, one paragraph per item. Every section starts again at 1, and Outbound keeps counting across its types. Never guess he or she for a person: use their name, "they", or reword. Nothing else goes in the file: no intro, counts, drafts, notes to the user, costs, scores, contact blocks, sub-headings, or word on what was skipped or not found. If a type has nothing good, leave it out silently.
+Each section is one numbered list, one paragraph per item. Every section starts again at 1, and Outbound keeps counting across its types. Never guess he or she for a person: use their name, "they", or reword. The last line is the price: every `cost_usd` Treg returned during the run, added up with `jq -n '0.004 + 0.0225 + …'` and rounded to the cent. Nothing else goes in the file: no intro, counts, drafts, notes to the user, scores, contact blocks, sub-headings, or word on what was skipped or not found. If a type has nothing good, leave it out silently.
 
 ## The lines
 
-Copy the shape and tone of these. The bold label comes first, then ` — `. Bold the same parts as here and nothing else.
+These examples come from a business that sells design, marketing and software. Copy the shape and tone, but the companies and the kind of help always come from the user's own profile: a cold email agency's lines say "**might need cold email help**", never design or software. The bold label comes first, then ` — `. Bold the same parts as here and nothing else.
 
 **Keyword** — **SaaS web design agency**. **390 US searches/mo · 2/100 organic difficulty**. Suggested title could be something like “SaaS Web Design Agency for B2B Product Launches”
 

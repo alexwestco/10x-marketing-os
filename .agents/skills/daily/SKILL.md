@@ -40,17 +40,18 @@ Start the file `reports/YYYY-MM-DD.md` with the three headings from `.agents/ski
 2. `.agents/skills/inbound/SKILL.md`
 3. `.agents/skills/social/SKILL.md`
 
-Keep one running total of Treg costs. If it reaches the daily limit, stop collecting and write what you have. If one report fails, go on to the next.
+Keep one running total of Treg costs from the `cost_usd` in every answer. If it reaches the daily limit, stop collecting and write what you have. If one report fails, go on to the next.
 
 ## 4. Check the file
 
 This file is what gets emailed, so read it once from top to bottom before finishing:
 
-- It has the date, the three sections and the numbered lists, and nothing else.
+- It has the date, the three sections, the numbered lists and the price line, and nothing else.
+- Every outbound item is someone who could buy from this user: they fit `Ideal customer`, and the help named is one of the user's `Services`. Remove any that isn't.
 - Every link goes to the exact page, and every fact is on that page.
 - Every line sounds like the examples in the format file. Rewrite any that sounds like an AI wrote it.
 - A section with no items is removed, heading included.
 
-Two lines may be added at the very end, only when they apply: what's new (step 2), and one thing the user must do for tomorrow's run to work (sign in to Treg, top up, run setup).
+Add the price as the last line: `Price: $0.12 in Treg data`. Two lines may go just above it, only when they apply: what's new (step 2), and one thing the user must do for tomorrow's run to work (sign in to Treg, top up, run setup).
 
-Finish with the total Treg cost in your reply, not in the file.
+Finish with the total Treg cost in your reply too.

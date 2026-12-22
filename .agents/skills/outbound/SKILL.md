@@ -52,7 +52,7 @@ Only if the user sells services. Search Google for `site:upwork.com/freelance-jo
 
 `treg.linkedin.search.posts` with `{"q": "\"<phrase>\"", "date_posted": "last-week", "sort": "date"}` (about $0.004), one phrase per call. Never join phrases with OR: it hides most results. Use the full words people write, like "lead generation agency" and not "lead gen agency". Search each of `Buying phrases`, and for phrases built from `Services`, like `"looking for" "<service> agency"`, `"recommend a <service> agency"`, `"looking for a <service> freelancer"`. Make at least 5 of these searches. Prefer the newest posts.
 
-About 1 post in 20 is a real buyer, so read every post before deciding there are none. "We're looking for a <service> agency to partner with" is a buyer when they pay for the work. Keep only posts where the author wants to pay someone for work the user does. Drop people selling, job seekers, recruiters, commission-only or revenue-share offers, and full-time jobs.
+About 1 post in 20 is a real buyer, so read every post before deciding there are none. "We're looking for a <service> agency to partner with" is a buyer when they pay for the work. So is a "we're hiring" post that says agencies or freelancers are welcome. Keep only posts where the author wants to pay someone for work the user does. Drop people selling, job seekers, recruiters, commission-only or revenue-share offers, and full-time jobs.
 
 ## 6. X Signal
 

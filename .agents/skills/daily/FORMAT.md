@@ -28,6 +28,10 @@ These examples come from a business that sells design, marketing and software. C
 
 **Keyword** — **SaaS web design agency**. **390 US searches/mo · 2/100 organic difficulty**. Suggested title could be something like “SaaS Web Design Agency for B2B Product Launches”
 
+**Listicle** — **Best Startup Lead Databases** by NoCodeJobs. It ranks **#9 on Google** for “best startup funding databases lead lists” and includes Apollo and ZoomInfo, but not you. [Article](https://…)
+
+**Reddit** — Someone in r/metaads is asking **how people are finding new clients these days**. You could share what your own cold email tests showed, like 1,000 cold emails getting 1 reply and 25 personal ones with a gift getting 6. [Reddit thread](https://…)
+
 **Recently Funded** — AAIS, based in France, raised **€2.2M**. It sells cybersecurity training based on simulations, so it **might need marketing help** with a campaign that gives security teams a sample exercise they can try before booking a demo. [Website](https://…) · [Funding source](https://…)
 
 **Actively Hiring** — Douro Labs is hiring for **Motion Brand Designer** (Remote, North America). They **might need design help** to create a motion toolkit for Pyth Network product launches, social content, and event screens. [Job listing](https://…)

@@ -13,7 +13,7 @@ Read `.agents/skills/daily/FORMAT.md` first and follow it exactly.
 
 - Read `config/business.md` first. If it's missing, tell the user to run setup (`/setup` in Claude Code, `$setup` in Codex) and stop.
 - `Services` under `## Outbound` is what the user sells, in plain words like design, marketing or software. If it's empty, take it from the offer. Every item must be work the user could do, named with one of these services: "might need cold email help", not "marketing help", when they sell cold email.
-- Every item must also fit `Ideal customer`: the kind of company, the size, the place. Ask "would this company buy from this user this month?" If the answer is a stretch, drop it. When few companies fit, list fewer.
+- Every item must also fit `Ideal customer`: the kind of company, the size, the place. Ask "would this company buy from this user this month?" If the answer is a stretch, drop it. When few companies fit, list fewer. RFPs and Upwork are the exception: these buyers already have a budget and are asking, so any client in a place the user serves is fine when the work fits.
 - Start with the last 24 hours. If a type has fewer than 3 good ones, go back day by day, up to 7 days. RFPs can be older, as long as they're still open.
 - Open every source page before listing it, and check it's still open. Use `treg.web.extract` with `{"url": "<url>"}` (about $0.0004).
 - Never repeat: skip anything in `data/outbound-seen.json`.
@@ -42,11 +42,26 @@ One call per kind of company in `Ideal customer`, two at most. `keywords` only r
 
 ## 3. RFP
 
-Only if the user sells services that organizations buy this way. If one search shows nothing real, skip this type. Search Google for `"request for proposals" <service> "proposals due" after:<30 days ago>`, once per service, with words like website redesign, branding, marketing services, web application or app development. Open the organization's own page and link to that one, not to a paid bid site. Keep it only if the due date is at least 5 days away. Skip PDFs you can't read.
+If `Type` in the profile includes a service business or an agency, search on every run. Never skip this because you think nobody buys the service this way. For any other type, leave it out.
+
+Do 2 to 4 Google searches, with different words for what the user sells:
+
+- `"request for proposals" "<service>" "proposals due" after:<30 days ago>`
+- `RFP "<service>" services proposals due <this month or next month, with the year>`
+
+Use the words buyers use. Website redesign, branding, marketing services or app development for an agency. For lead generation or cold email, also try business attraction, investment lead generation and appointment setting, since regional investment agencies buy those.
+
+Open the organization's own page and link to that one, not to a paid bid site. Keep it only if the work is really what the user does, and the due date is written on the page and at least 5 days away. Many results are old, so check the year. Skip any that only accept local firms, unless the user is there. Skip PDFs you can't read. If nothing open fits, leave RFPs out of the report.
+
+Big deals only. Put the biggest first, by the budget on the page, or by scope when there's no budget: a multi-year or agency-of-record contract beats a one-off job. Skip any with a stated budget under $10,000.
 
 ## 4. Upwork
 
-Only if the user sells services. Search Google for `site:upwork.com/freelance-jobs/apply <service words> after:<7 days ago>`, once per service. Open each one for the budget and what they want. Search twice with different words for the service. Skip jobs that are closed, pay far less than the user charges, pay only commission, already have a hire, or already have 50+ proposals. If the user is an agency, skip jobs that say no agencies.
+If `Type` in the profile includes a service business or an agency, search on every run. For any other type, leave it out. Search Google for `site:upwork.com/freelance-jobs/apply <service words> after:<7 days ago>`, once per service, then again with different words for the service, and once more with `agency`, `ongoing` or `long-term` added, since bigger jobs use those words. Open every job whose title could fit, up to 20, for the budget and what they want. Pages cost almost nothing, and the biggest job is often far down the list.
+
+Big deals only. Keep a job if it pays $1,000 or more as a fixed price, or if the hourly rate and hours on the page add up to $1,000 or more a month. A smaller first phase counts only when the page says ongoing paid work follows. Put the biggest first, and when two are close, the one that fits `Ideal customer`. Two big jobs beat three with a small one.
+
+Skip jobs that are closed, pay only commission, already have a hire, or already have 50+ proposals. If the user is an agency, skip jobs that say no agencies.
 
 ## 5. LinkedIn Signal
 

@@ -40,7 +40,7 @@ These examples come from a business that sells design, marketing and software. C
 
 **RFP** — TechEquity Collaborative is looking for **design help** to redesign the main website and migrate a sister site, with an $80,000–$100,000 budget. **Due November 13.** [RFP](https://…)
 
-**Upwork** — A client is looking for **software help** to automate website lead handling with n8n. **$300 fixed price.** [Upwork listing](https://…)
+**Upwork** — A client is looking for **software help** to automate website lead handling with n8n. **$4,500 fixed price.** [Upwork listing](https://…)
 
 **LinkedIn Signal** — Beacon is looking for **freelance design help** to refresh its visual identity and roll it out across its social music apps. It’s a paid project with an immediate start. [LinkedIn post](https://…)
 

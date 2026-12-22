@@ -5,7 +5,7 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
 | Section | What you get each day |
 |---|---|
 | **SEO & AEO** | 3 easy keywords from people ready to buy, up to 3 "best of" articles to get added to, and up to 3 Reddit threads to answer. |
-| **Outbound** | Up to 18 leads: companies that just raised money, companies hiring for work you do, open RFPs, Upwork projects, and people asking for help on LinkedIn and X. |
+| **Outbound** | Up to 18 leads: companies that just raised money, companies hiring for work you do, open RFPs and Upwork projects (if you sell services), and people asking for help on LinkedIn and X. |
 | **Social media** | 3 posts by people like you that did well this week, and how to do your own. |
 
 **Status:** setup, the daily report, the schedule and report emails are ready. Tested on a Mac with Claude Code.

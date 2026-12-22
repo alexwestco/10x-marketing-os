@@ -47,8 +47,8 @@ Keep one running total of Treg costs from the `cost_usd` in every answer. If it 
 This file is what gets emailed, so read it once from top to bottom before finishing:
 
 - It has the date, the three sections, the numbered lists and the price line, and nothing else.
-- Every outbound item is someone who could buy from this user: they fit `Ideal customer`, and the help named is one of the user's `Services`. Remove any that isn't.
-- Every link goes to the exact page, and every fact is on that page.
+- Every outbound item is someone who could buy from this user: they fit `Ideal customer`, and the help named is one of the user's `Services`. Remove any that isn't. RFPs and Upwork jobs can come from any client, as long as they match `Services` and the places the user serves.
+- Every link goes to the exact page, and every fact is on that page. Copy each link character by character from the Treg result, never from memory: one wrong digit makes it a dead link.
 - No he, she, his, her or him for a person, unless the source page says so. Use their name or reword.
 - Every line sounds like the examples in the format file. Rewrite any that sounds like an AI wrote it.
 - A section with no items is removed, heading included.

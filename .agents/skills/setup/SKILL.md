@@ -35,7 +35,7 @@ Call Treg's `balance` tool (free).
 
 ## 2. Check for an existing profile
 
-If `config/business.md` exists, summarize it in a few lines and ask what they want to change. Update only those sections, set the `Updated:` date, and finish at step 9.
+If `config/business.md` exists, summarize it in a few lines and ask what they want to change. Update only those sections, set the `Updated:` date, and finish at step 10.
 
 If it doesn't exist, follow the structure of `config/business.example.md` and continue.
 
@@ -58,11 +58,31 @@ Pick from:
 Combine types when the business has more than one model, for example "Newsletter + Service business (Marketing)". If it's Other, ask "What type of business do you run?" and use their words. Never guess an Other.
 
 **Customer profile**
-Buyer job titles, company type and size, industries, locations, and the problem the offer solves. Mark anything inferred rather than stated on the site with *(guess)*.
+Buyer job titles, company type and size, industries, and the problem the offer solves. Mark anything inferred rather than stated on the site with *(guess)*.
 
 Then ask "Accept or edit?" with `1. Accept` and `2. Edit`. On edit, change what they say, show the block again and ask once more.
 
-## 4. Competitors
+## 4. Locations
+
+Show this, with your recommendation filled in:
+
+> **Where do you want clients and customers from?**
+>
+> Recommended: **US, UK, EU, Canada, Australia, Singapore and UAE first, then everywhere else**
+>
+> 1. Accept
+> 2. Edit
+
+Recommend exactly that list to everyone, with one exception: the website clearly shows they only work in certain places. Then recommend `Only <places>`, like **Only France**. A site in one language, an address or a local currency isn't enough on its own.
+
+On edit, they type what they want in their own words, like "only France" or "add Japan". Work out whether they mean "first" or "only", and don't ask again unless you really can't tell.
+
+Save it as `Locations` in one of these two forms, with the most important place first:
+
+- `US, UK, EU, Canada, Australia, Singapore and UAE first, then everywhere else`
+- `Only France`
+
+## 5. Competitors
 
 Find the competitors yourself. Don't ask for them first.
 
@@ -84,7 +104,7 @@ For each competitor:
 
 Show one short block per competitor (what they do, LinkedIn page, key people with LinkedIn and X) and ask "Accept or edit?".
 
-## 5. Voice
+## 6. Voice
 
 Ask: **"What are your LinkedIn and X profiles? I'll learn your writing style from your recent posts."**
 
@@ -93,7 +113,7 @@ Ask: **"What are your LinkedIn and X profiles? I'll learn your writing style fro
 
 Turn what you found into short voice rules: tone, sentence length, structure, emoji use, how posts end, recurring themes. Quote one or two real lines as examples. Show the rules and ask "Accept or edit?".
 
-## 6. What to watch
+## 7. What to watch
 
 Suggest four short lists, based on the website, the customer profile and their own posts. No Treg calls needed.
 
@@ -104,7 +124,7 @@ Suggest four short lists, based on the website, the customer profile and their o
 
 Show all four lists as one numbered block and ask "Accept or edit?".
 
-## 7. Report email and schedule
+## 8. Report email and schedule
 
 Ask: **"Where should we send your daily reports?"**
 
@@ -115,11 +135,11 @@ Then show the schedule as one block and ask "Accept or edit?":
 - Reports run every day at **07:00** on this computer. If it's asleep or off then, they run as soon as it's back on.
 - Daily Treg limit: **$3**. A normal day costs well under $1. A run stops before going over.
 
-## 8. Save
+## 9. Save
 
 Write `config/business.md` following the headings in `config/business.example.md`. Fill every field you can. Leave anything unknown empty rather than guessing. Set `Updated:` to today's date. Never write API keys or passwords into it.
 
-## 9. Turn on the schedule
+## 10. Turn on the schedule
 
 Run the installer from the project folder with the agent you're running in (`claude` for Claude Code, `codex` for Codex) and the time:
 
@@ -134,7 +154,7 @@ Before running it, tell the user in one line what it does: it adds one daily job
 
 The first scheduled run is tomorrow. Turning it on never starts a run right away.
 
-## 10. Register
+## 11. Register
 
 Tell the 10x service that setup finished, so reports can be emailed. Send one request with `curl` (no Treg call, free):
 
@@ -153,7 +173,7 @@ The reply decides report emails:
 - `email_confirmation` is `failed`: the confirmation email couldn't be sent. Emails aren't on yet; rerun setup later.
 - No report email given: delete `config/10x-key` if it exists, so reports are only saved in `reports/`.
 
-## 11. Finish
+## 12. Finish
 
 Show:
 

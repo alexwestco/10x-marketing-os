@@ -56,4 +56,5 @@ These examples come from a business that sells design, marketing and software. C
 - Every fact comes from a page or post you opened today: name, amount, country, role, pay, budget, due date, likes. If it isn't there, leave it out. Never estimate.
 - No hype and no filler: no "exciting", "perfect fit", "leverage", "streamline", "robust", "seamless", "scale", "unlock", "elevate". No "not just X, but Y". No dashes inside sentences.
 - Vary the work you suggest. Two items should never read like the same line with the name swapped.
+- Keyword searches name the country they were measured in: `390 US searches/mo`, `390 France searches/mo`.
 - Links go straight to the exact page: the job, the RFP, the post, the article. Never a search page, a feed or a homepage (except `Website`).

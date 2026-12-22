@@ -20,7 +20,7 @@ Profile version: 1
 - Buyer job titles:
 - Company size:
 - Industries:
-- Locations:
+- Locations ("<places> first, then everywhere else" or "Only <places>"):
 - Problems they have that the offer solves:
 - Words they use to describe those problems:
 

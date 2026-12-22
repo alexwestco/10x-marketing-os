@@ -19,14 +19,16 @@ Read `.agents/skills/daily/FORMAT.md` first and follow it exactly.
 
 ## 1. The keyword list
 
-Reuse `data/inbound-service-keywords.json`. Rebuild it only when it's missing, older than 30 days, or has fewer than 3 unused keywords left (about $0.05).
+Reuse `data/inbound-service-keywords.json`. Rebuild it only when it's missing, older than 30 days, made for a different country (no country saved means US), or has fewer than 3 unused keywords left (about $0.05).
+
+The country is the first place in `Locations` (for the EU, its biggest country for this user). If it's empty, use the US. Write the keywords in the language buyers there search in.
 
 1. Write about 40 keywords someone types when they're ready to pay:
    - Agencies and services: `<audience or platform> <service> agency`, `company`, `services` or `consultant`. For example `SaaS web design agency`, `MVP development agency`, `Webflow agency`.
    - SaaS: `<category> software for <audience>`, `<competitor> alternative`, `best <category> tool`.
-2. Add more like them: `treg.google.keywords.ideas` with `{"keyword": "<seed>", "limit": 20}` for the 3 best seeds.
-3. Get US volume and difficulty for all of them in one call with `serpstat.google.keywords.volume` (check its params with `catalog_get`; the US database is `g_us`; about $0.0005 a keyword).
-4. Keep keywords with 20 or more searches a month and difficulty of 20 or less. Drop brand names, jobs, courses and "what is" questions. Save them with volume, difficulty and today's date.
+2. Add more like them: `treg.google.keywords.ideas` with `{"keyword": "<seed>", "limit": 20}` for the 3 best seeds. Outside the US, also pass `country` and `language`, like `"fr"` and `"fr"`.
+3. Get volume and difficulty in that country for all of them in one call with `serpstat.google.keywords.volume` (check its params with `catalog_get`; the database is `g_us` for the US, `g_uk` for the UK, `g_fr` for France and so on; about $0.0005 a keyword).
+4. Keep keywords with 20 or more searches a month and difficulty of 20 or less. Drop brand names, jobs, courses and "what is" questions. Save them with volume, difficulty, the country and today's date.
 
 ## 2. Pick 3 keywords
 

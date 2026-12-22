@@ -35,7 +35,7 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
    ```
 3. Run setup: `/setup` in Claude Code, `$setup` in Codex.
 
-Setup reads your website and asks about your offer, ideal customer, competitors, writing style, and what to watch. It saves everything to `config/business.md` and turns on the daily schedule.
+Setup reads your website and asks about your offer, ideal customer, where you want clients and customers from, competitors, writing style, and what to watch. It saves everything to `config/business.md` and turns on the daily schedule.
 
 ## Daily reports
 

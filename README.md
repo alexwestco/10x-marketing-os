@@ -1,14 +1,14 @@
 # 10x Marketing OS
 
-An open-source marketing OS for agencies and SaaS. Every morning it finds opportunities and writes the drafts. You only need [Treg](https://treg.to).
+An open-source marketing OS for agencies and SaaS. Every morning it finds opportunities for your business and emails you a short list, with a link for each. You only need [Treg](https://treg.to).
 
-| Report | What you get each day |
+| Section | What you get each day |
 |---|---|
-| **Outbound** | People asking for what you sell, ideal customers reacting to competitor posts, and companies hiring for roles you replace. Each lead comes with name, email, LinkedIn, X, website and one ready-to-send draft. |
-| **Inbound** | A blog post draft, a listicle to get featured in, a directory to join, a Reddit thread to answer, and a free tool idea. |
-| **Social** | Up to five ideas from posts that took off in your niche in the last 24 hours, each with a LinkedIn and an X version ready to post. |
+| **SEO & AEO** | 3 easy keywords from people ready to buy, with volume, difficulty and a title idea. |
+| **Outbound** | Up to 18 leads: companies that just raised money, companies hiring for work you do, open RFPs, Upwork projects, and people asking for help on LinkedIn and X. |
+| **Social media** | 3 posts by people like you that did well this week, and how to do your own. |
 
-**Status:** setup, all three reports, the daily schedule and report emails are ready.
+**Status:** setup, the daily report, the schedule and report emails are ready. Tested on a Mac with Claude Code.
 
 ## What you need
 
@@ -35,11 +35,11 @@ An open-source marketing OS for agencies and SaaS. Every morning it finds opport
    ```
 3. Run setup: `/setup` in Claude Code, `$setup` in Codex.
 
-Setup reads your website and asks about your offer, ideal customer, competitors, writing style, how you start conversations with leads, and what to watch. It saves everything to `config/business.md` and turns on the daily schedule.
+Setup reads your website and asks about your offer, ideal customer, competitors, writing style, and what to watch. It saves everything to `config/business.md` and turns on the daily schedule.
 
 ## Daily reports
 
-Every day at 7am (you pick the time in setup), your computer runs all three reports in the background, saves a short summary to `reports/YYYY-MM-DD.md` and emails you the summary with all three reports. If it's asleep or off then, they run as soon as you're back on it (a Mac with the lid shut waits until you open it). Before each run it updates the skills from this repo, and the summary says what's new. Runs stop at your daily Treg limit, $3 by default.
+Every day at 7am (you pick the time in setup), your computer makes the report in the background, saves it to `reports/YYYY-MM-DD.md` and emails it to you. If it's asleep or off then, it runs as soon as you're back on it (a Mac with the lid shut waits until you open it). Before each run it updates the skills from this repo, and the report says what's new. Runs stop at your daily Treg limit, $3 by default.
 
 The background run can only call Treg and write to `config/`, `data/` and `reports/`. To turn it off:
 
@@ -49,15 +49,11 @@ bash scripts/install-schedule.sh --remove
 
 On Windows: `scripts\install-schedule.ps1 -Remove`.
 
-Run all three by hand with `/daily` in Claude Code or `$daily` in Codex, or one at a time:
-
-- **Social:** `/social` in Claude Code, `$social` in Codex. Saves `reports/social-YYYY-MM-DD.md`. About $0.02 to $0.05 in Treg calls a day.
-- **Outbound:** `/outbound` in Claude Code, `$outbound` in Codex. Saves `reports/outbound-YYYY-MM-DD.md`. About $0.30 to $1 a day, mostly finding emails.
-- **Inbound:** `/inbound` in Claude Code, `$inbound` in Codex. Saves `reports/inbound-YYYY-MM-DD.md`. About $0.05 to $0.15 a day, plus about $0.20 on the first run and once a month to refresh backlink data.
+Run it by hand with `/daily` in Claude Code or `$daily` in Codex, or one section at a time with `/outbound`, `/inbound` (SEO & AEO) or `/social`. A day costs well under $1 in Treg calls.
 
 ## Your data
 
 - `config/`, `data/` and `reports/` stay on your machine and are never committed.
 - When setup finishes, it sends your website, company name, business type, report email and which agent you use (Claude Code or Codex) to the 10x service, so we know setup worked and where to send reports. Nothing else from your profile is sent.
-- Daily reports are emailed to you by the 10x service once you click Confirm in the email it sends after setup. It keeps a copy, including the leads and drafts, so we can improve the reports.
+- Daily reports are emailed to you by the 10x service once you click Confirm in the email it sends after setup. It keeps a copy, so we can improve the reports.
 - Don't want that? Leave the email empty in setup, and reports are only saved in `reports/`.

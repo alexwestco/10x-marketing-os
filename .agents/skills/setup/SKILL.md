@@ -93,19 +93,16 @@ Ask: **"What are your LinkedIn and X profiles? I'll learn your writing style fro
 
 Turn what you found into short voice rules: tone, sentence length, structure, emoji use, how posts end, recurring themes. Quote one or two real lines as examples. Show the rules and ask "Accept or edit?".
 
-Then ask: **"How do you like to start a conversation with a new lead?"** Offer these as choices they can pick or edit: `1. A small gift`, `2. A specific question`, `3. A quick idea for them`, `4. Straight to the point`. If their posts already show how they reach out, suggest that first. The outbound report writes every draft this way.
-
 ## 6. What to watch
 
-Suggest three short lists, based on the website, the customer profile and their own posts. No Treg calls needed.
+Suggest four short lists, based on the website, the customer profile and their own posts. No Treg calls needed.
 
+- **Services (1 to 4):** the work they do, in plain words, like design, marketing or software. The outbound report only shows opportunities that need one of these.
 - **Topics (about 5):** what their buyers and peers post about on LinkedIn and X, like "cold email" or "agency clients". The social report searches these. Use phrases people actually write, not product names, and avoid words so broad they match unrelated posts.
 - **Buying phrases (about 5):** short phrases, 2 to 4 words, that someone writes when they need what the user sells, like "need more clients" or "lead gen agency". The outbound report searches these word for word, so long phrases rarely match.
-- **Hiring roles (about 5):** job titles the offer replaces or supports, like "SDR" or "growth marketer". The outbound report looks for companies hiring for these.
+- **Hiring roles (about 5 per service):** job titles the offer replaces or supports, like "product designer" or "growth marketer". The outbound report looks for companies hiring for these.
 
-Also set the daily limit for hiring leads to 20.
-
-Show all three lists and the limit as one numbered block and ask "Accept or edit?".
+Show all four lists as one numbered block and ask "Accept or edit?".
 
 ## 7. Report email and schedule
 
@@ -116,7 +113,7 @@ If they'd rather not get emails, leave it empty and tell them reports will be sa
 Then show the schedule as one block and ask "Accept or edit?":
 
 - Reports run every day at **07:00** on this computer. If it's asleep or off then, they run as soon as it's back on.
-- Daily Treg limit: **$3**. A normal day costs about $0.50 to $1.50. A run stops before going over.
+- Daily Treg limit: **$3**. A normal day costs well under $1. A run stops before going over.
 
 ## 8. Save
 
@@ -163,4 +160,4 @@ Show:
 - A five-line summary of the profile
 - What setup cost in Treg calls
 - When the schedule runs, or that it's off and why
-- Next steps: run `/daily` now for today's reports (`$daily` in Codex), or each one alone: `/outbound` for leads, `/inbound` for the blog post, listicle, directory, Reddit thread and free tool idea, `/social` for post ideas. They can rerun setup any time to change these details.
+- Next steps: run `/daily` now for today's reports (`$daily` in Codex), or each one alone: `/outbound` for leads, `/inbound` for keywords, `/social` for post ideas. They can rerun setup any time to change these details.

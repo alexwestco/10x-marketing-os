@@ -40,7 +40,6 @@ Profile version: 1
 - Rules (tone, length, what to always or never do):
 - Example messages or posts:
 - User's own profiles (LinkedIn, X):
-- How they start a conversation with a new lead:
 
 ## Social
 
@@ -48,9 +47,9 @@ Profile version: 1
 
 ## Outbound
 
+- Services (the work you do, in plain words, like design, marketing or software):
 - Buying phrases:
 - Hiring roles:
-- Hiring leads per day: 20
 
 ## Reports
 

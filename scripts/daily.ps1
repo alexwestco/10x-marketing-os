@@ -61,6 +61,9 @@ try {
   # Mark today first, so a failing run is never retried again and again.
   Set-Content -Path $LastRun -Value $Today
 
+  # Give up on a stuck Treg call after 60 seconds.
+  $env:MCP_TOOL_TIMEOUT = "60000"; $env:CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT = "60000"
+
   if ($Agent -eq "claude") {
     & $AgentBin -p $Prompt --permission-mode dontAsk --allowedTools "mcp__treg" "Skill" "Read" "Glob" "Grep" `
       "Edit(./reports/**)" "Edit(./data/**)" "Edit(./config/business.md)" `

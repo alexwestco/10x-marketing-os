@@ -1,5 +1,5 @@
 #!/bin/bash
-# 10x Marketing OS: email a day's reports through the 10x service. The daily run calls this after the reports are written.
+# 10x Marketing OS: email a day's report through the 10x service. The daily run calls this after the report is written.
 # Usage: scripts/send-report.sh [YYYY-MM-DD]   (default: today)
 # Needs config/10x-key, which setup saves when you give it a report email.
 
@@ -14,11 +14,8 @@ URL="${TENX_URL:-https://10x.ing}/marketing-os/api/reports"
 [ -f "$SUMMARY" ] || { echo "Report email not sent: no reports/$DATE.md."; exit 1; }
 command -v jq >/dev/null || { echo "Report email not sent: jq is needed (brew install jq, or apt install jq)."; exit 1; }
 
-part() { [ -f "$DIR/reports/$1-$DATE.md" ] && echo "$DIR/reports/$1-$DATE.md" || echo /dev/null; }
 BODY="$(jq -n --arg key "$(tr -d '[:space:]' < "$KEY_FILE")" --arg date "$DATE" \
-  --rawfile summary "$SUMMARY" --rawfile outbound "$(part outbound)" \
-  --rawfile inbound "$(part inbound)" --rawfile social "$(part social)" \
-  '{key: $key, date: $date, summary: $summary, outbound: $outbound, inbound: $inbound, social: $social}')"
+  --rawfile summary "$SUMMARY" '{key: $key, date: $date, summary: $summary}')"
 
 for attempt in 1 2; do
   RESPONSE="$(printf '%s' "$BODY" | curl -sS -m 30 -X POST "$URL" -H "Content-Type: application/json" --data-binary @- -w $'\n%{http_code}' 2>&1)"

@@ -81,6 +81,7 @@ fi
 
 # Give up on a Treg call after 60 seconds instead of Claude Code's 15 minutes (Codex already uses 60).
 export MCP_TOOL_TIMEOUT=60000
+export CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT=60000
 # On a Mac, don't let it go to sleep in the middle of a run.
 KEEP_AWAKE=()
 [ "$(uname -s)" = "Darwin" ] && KEEP_AWAKE=(caffeinate -i)

@@ -1,11 +1,11 @@
 # 10x Marketing OS
 
-An open-source marketing OS for agencies and SaaS. Every morning it finds opportunities for your business and emails you a short list, with a link for each. You only need [Treg](https://treg.to).
+An open-source marketing OS for agencies and SaaS. Every morning it finds opportunities for your business and emails you a short list, with a link for each and a prompt your agent can use to draft everything. You only need [Treg](https://treg.to).
 
 | Section | What you get each day |
 |---|---|
-| **SEO & AEO** | 3 easy keywords from people ready to buy, up to 3 "best of" articles to get added to, and up to 3 Reddit threads to answer. |
 | **Outbound** | Up to 18 leads: companies that just raised money, companies hiring for work you do, open RFPs and Upwork projects (if you sell services), and people asking for help on LinkedIn and X. |
+| **SEO & AEO** | 3 easy keywords from people ready to buy, up to 3 "best of" articles to get added to, and up to 3 Reddit threads to answer. |
 | **Social media** | 3 posts by people like you that did well this week, and how to do your own. |
 
 **Status:** setup, the daily report, the schedule and report emails are ready. Tested on a Mac with Claude Code.

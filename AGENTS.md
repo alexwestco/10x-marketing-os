@@ -1,9 +1,9 @@
 # 10x Marketing OS
 
-Open-source marketing OS for agencies and SaaS. It runs as agent skills in Claude Code or Codex and uses Treg for all outside data. Each day it writes one short list of opportunities, with a link for each and no drafts:
+Open-source marketing OS for agencies and SaaS. It runs as agent skills in Claude Code or Codex and uses Treg for all outside data. Each day it writes one short list of opportunities, with a link for each. It has no drafts, just a prompt at the bottom that gets them:
 
-- **SEO & AEO:** three easy keywords from people ready to buy, up to three listicles to get added to and up to three Reddit threads to answer.
 - **Outbound:** up to three each of recently funded companies, companies hiring, RFPs, Upwork projects, and people asking on LinkedIn and X.
+- **SEO & AEO:** three easy keywords from people ready to buy, up to three listicles to get added to and up to three Reddit threads to answer.
 - **Social media:** three posts by people like the user that did well this week, and how to do their own.
 
 The format and writing rules are in `.agents/skills/daily/FORMAT.md`.

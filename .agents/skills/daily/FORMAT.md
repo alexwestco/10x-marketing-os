@@ -1,15 +1,17 @@
 # Report format
 
-One file a day: `reports/YYYY-MM-DD.md`. Three sections, always in this order. Each skill writes only its own section and leaves the others alone.
+One file a day: `reports/YYYY-MM-DD.md`. An opening line, three sections, the prompt and the price, always in this order. Each skill writes only its own section and leaves the others alone.
 
-```markdown
+````markdown
 # <Month D, YYYY>
 
-## SEO & AEO
+Here is your morning report 🙂
+
+## Outbound
 
 1. ...
 
-## Outbound
+## SEO & AEO
 
 1. ...
 
@@ -17,10 +19,24 @@ One file a day: `reports/YYYY-MM-DD.md`. Three sections, always in this order. E
 
 1. ...
 
-Price: $0.12 in Treg data
+## Prompt for your agent
+
+Paste this into Claude Code or Codex to get drafts of everything above:
+
+```
+Read <folder>/reports/YYYY-MM-DD.md, <folder>/config/business.md and my website. Then draft everything in the report, so I can pick what to use.
+
+Outbound: a short email for each lead, with the right person's name and email. For RFPs and Upwork, a short proposal. For LinkedIn and X posts, a reply.
+SEO & AEO: an outline for each keyword, an email asking each listicle to add me, and a reply for each Reddit thread.
+Social media: a LinkedIn version and an X version of each idea.
+
+Write like me: short, plain, no hype. Where you need a real story or number from me, leave a [blank] instead of making one up. Save it all in <folder>/reports/YYYY-MM-DD-drafts.md and don't send anything.
 ```
 
-Each section is one numbered list, one paragraph per item. Every section starts again at 1, and Outbound keeps counting across its types. Never guess he or she for a person: use their name, "they", or reword. The last line is the price: every `cost_usd` Treg returned during the run, added up with `jq -n '0.004 + 0.0225 + …'` and rounded to the cent. Nothing else goes in the file: no intro, counts, drafts, notes to the user, scores, contact blocks, sub-headings, or word on what was skipped or not found. If a type has nothing good, leave it out silently.
+Price: $0.12 in Treg data
+````
+
+Each section is one numbered list, one paragraph per item. Every section starts again at 1, and Outbound keeps counting across its types. Copy the opening line and the prompt word for word, and only change `YYYY-MM-DD` to the report's date and `<folder>` to this project's folder, like `~/10x-marketing-os`. Write the home folder as `~`, so the user's name on this computer isn't emailed. Never guess he or she for a person: use their name, "they", or reword. The last line is the price: every `cost_usd` Treg returned during the run, added up with `jq -n '0.004 + 0.0225 + …'` and rounded to the cent. Nothing else goes in the file: no other intro, counts, drafts, notes to the user, scores, contact blocks, sub-headings, or word on what was skipped or not found. If a type has nothing good, leave it out silently.
 
 ## The lines
 

@@ -34,7 +34,7 @@ The prompt gives the previous and current version and whether the update worked.
 
 ## 3. Run the reports
 
-Start the file `reports/YYYY-MM-DD.md` with the three headings from `.agents/skills/daily/FORMAT.md`, replacing an older version from today. Then fill in each section by following its skill exactly, in this order:
+Start the file `reports/YYYY-MM-DD.md` with the opening line, the three headings and the prompt from `.agents/skills/daily/FORMAT.md`, replacing an older version from today. Then fill in each section by following its skill exactly, in this order:
 
 1. `.agents/skills/outbound/SKILL.md`
 2. `.agents/skills/inbound/SKILL.md`
@@ -46,7 +46,7 @@ Keep one running total of Treg costs from the `cost_usd` in every answer. If it 
 
 This file is what gets emailed, so read it once from top to bottom before finishing:
 
-- It has the date, the three sections, the numbered lists and the price line, and nothing else.
+- It has the date, the opening line, the three sections (Outbound, SEO & AEO, Social media) with numbered lists, the prompt with today's date and this project's folder filled in, and the price line, and nothing else.
 - Every outbound item is someone who could buy from this user: they fit `Ideal customer`, and the help named is one of the user's `Services`. Remove any that isn't. RFPs and Upwork jobs can come from any kind of client, as long as they match `Services`.
 - Outbound follows `Locations`: with "first", those places come before the rest within each type. With "only", remove everything from anywhere else.
 - Every link goes to the exact page, and every fact is on that page. Copy each link character by character from the Treg result, never from memory: one wrong digit makes it a dead link.
@@ -54,6 +54,6 @@ This file is what gets emailed, so read it once from top to bottom before finish
 - Every line sounds like the examples in the format file. Rewrite any that sounds like an AI wrote it.
 - A section with no items is removed, heading included.
 
-Add the price as the last line: `Price: $0.12 in Treg data`. Two lines may go just above it, only when they apply: what's new (step 2), and one thing the user must do for tomorrow's run to work (sign in to Treg, top up, run setup).
+Add the price as the last line: `Price: $0.12 in Treg data`. Two lines may go just above the prompt's heading, only when they apply: what's new (step 2), and one thing the user must do for tomorrow's run to work (sign in to Treg, top up, run setup).
 
 Finish with the total Treg cost in your reply too.
